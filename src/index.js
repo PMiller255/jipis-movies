@@ -13,8 +13,9 @@ export default {
         return Response.json({ error: "Faltan parámetros" }, { status: 400 });
       }
 
-      if (CACHE.has(id)) {
-        return Response.json({ videoId: CACHE.get(id), cached: true });
+      const cacheKey = `${id}:es-ES`;
+      if (CACHE.has(cacheKey)) {
+        return Response.json({ videoId: CACHE.get(cacheKey), cached: true });
       }
 
       const apiKey = env.YT_API_KEY;
@@ -22,10 +23,10 @@ export default {
         return Response.json({ error: "Falta YT_API_KEY en el Worker" }, { status: 500 });
       }
 
-      const q = encodeURIComponent(`${title} ${year} trailer`);
+      const q = encodeURIComponent(`${title} ${year} trailer castellano`);
       const ytUrl =
         `https://www.googleapis.com/youtube/v3/search` +
-        `?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=${q}&key=${encodeURIComponent(apiKey)}`;
+        `?part=snippet&type=video&videoEmbeddable=true&relevanceLanguage=es&regionCode=ES&maxResults=5&q=${q}&key=${encodeURIComponent(apiKey)}`;
 
       try {
         const res = await fetch(ytUrl);
@@ -34,9 +35,13 @@ export default {
         }
 
         const data = await res.json();
-        const videoId = data?.items?.[0]?.id?.videoId || "";
-        if (videoId) CACHE.set(id, videoId);
+        const items = Array.isArray(data?.items) ? data.items : [];
+        const preferred =
+          items.find((item) => /castellano|españa|espana/i.test(item?.snippet?.title || "")) ||
+          items[0];
+        const videoId = preferred?.id?.videoId || "";
 
+        if (videoId) CACHE.set(cacheKey, videoId);
         return Response.json({ videoId, cached: false });
       } catch (err) {
         return Response.json({ videoId: "", error: "Error de red con YouTube" }, { status: 502 });
