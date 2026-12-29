@@ -324,6 +324,32 @@
       line-height: 1.38;
     }
 
+    .start-marquee {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.24), rgba(201, 127, 20, 0.14));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(245, 185, 66, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 900;
+      font-size: 1.12rem;
+      line-height: 1.1;
+    }
+    .start-marquee::before {
+      content: "JIPIS MOVIES · SESIÓN 01";
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
     .yt-cta {
       text-decoration: none;
       background: linear-gradient(135deg, #f5b942, #dfa024);
@@ -666,9 +692,8 @@
 
       <div class="player-wrap" id="playerWrap">
         <div class="player-placeholder">
-          <div class="icon">🎞️</div>
-          <div class="title">Listo para proyectar</div>
-          <div class="sub">Pulsa <strong>Sacar película aleatoria</strong> para lanzar una carta. Cada ronda incluye un botón directo a YouTube sin errores de reproducción incrustada.</div>
+          <div class="start-marquee">Empieza a jugar</div>
+          <div class="sub">Pulsa <strong>Sacar película</strong> para lanzar la primera carta. El resto de tarjetas mantienen su interfaz actual.</div>
         </div>
       </div>
 
